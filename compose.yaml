@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
+    container_name: db-postgres
     environment:
       POSTGRES_DB: vault
       POSTGRES_USER: vault
@@ -14,6 +15,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  postgres_exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:latest
+    container_name: postgres_exporter
+    environment:
+      DATA_SOURCE_NAME: "postgresql://vault:${POSTGRES_PASSWORD}@db-postgres:5432/vault?sslmode=disable"
+    ports:
+      - "9187:9187"
+    restart: unless-stopped
 
 volumes:
   vault_data:
