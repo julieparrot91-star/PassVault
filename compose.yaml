@@ -47,5 +47,6 @@ services:
     restart: unless-stopped
 
 volumes:
-  vault_data:
-  prometheus-data:
+  - vault_data:/var/lib/postgresql/data
+  - ./ssl:/var/lib/postgresql/ssl:ro
+  - prometheus-data:
