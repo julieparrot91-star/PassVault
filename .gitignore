@@ -1,0 +1,7 @@
+# Secrets et certificats SSL locaux
+.env
+ssl/
+*.key
+*.crt
+*.csr
+*.srl
