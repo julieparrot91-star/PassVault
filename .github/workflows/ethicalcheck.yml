@@ -51,14 +51,20 @@ jobs:
       security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
       actions: read # only required for a private repository by github/codeql-action/upload-sarif to get the Action run status
     runs-on: ubuntu-latest
+    environment: ci
 
     steps:
+       - name: Récupérer les secrets Doppler
+         uses: dopplerhq/secrets-fetch-action@v2.0.0
+         id: doppler
+         with:
+            doppler-token: ${{ secrets.DOPPLER_TOKEN }}
        - name: EthicalCheck  Free & Automated API Security Testing Service
          uses: apisec-inc/apisec-run-scan@v1.0.6
          with:
-            apisec-username: ${{ secrets.APISEC_USERNAME }}
-            apisec-password: ${{ secrets.APISEC_PASSWORD }}
-            apisec-project: "MonProjet"
+            apisec-username: ${{ steps.doppler.outputs.APISEC_USERNAME }}
+            apisec-password: ${{ steps.doppler.outputs.APISEC_PASSWORD }}
+            apisec-project: "Passvault"
             sarif-result-file: "apisec-results.sarif"
         
        - name: Upload SARIF
