@@ -48,6 +48,7 @@ permissions:
 jobs:
   apisec-gate:
     runs-on: ubuntu-latest
+    environment: ci
     steps:
       - name: Récupérer les secrets Doppler
         uses: dopplerhq/secrets-fetch-action@v2.0.0
